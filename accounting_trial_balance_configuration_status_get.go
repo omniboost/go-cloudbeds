@@ -95,8 +95,9 @@ func (r *AccountingTrialBalanceConfigurationStatusGetRequest) NewResponseBody() 
 }
 
 type AccountingTrialBalanceConfigurationStatusGetResponseBody struct {
-	Configured   bool     `json:"configured"`
-	ConfiguredAt DateTime `json:"configuredAt"`
+	Configured        bool     `json:"configured"`
+	ConfiguredAt      DateTime `json:"configuredAt"`
+	FirstBusinessDate Date     `json:"firstBusinessDate"`
 }
 
 func (r *AccountingTrialBalanceConfigurationStatusGetRequest) URL() url.URL {

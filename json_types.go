@@ -74,6 +74,12 @@ func (d *DateTime) UnmarshalJSON(text []byte) (err error) {
 	}
 
 	d.Time, err = time.Parse("2006-01-02 15:04:05", value)
+	if err == nil {
+		return nil
+	}
+
+	// iso8601 without time zone, with optional fractional seconds
+	d.Time, err = time.Parse("2006-01-02T15:04:05.999999999", value)
 	return err
 }
 
